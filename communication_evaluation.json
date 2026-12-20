@@ -1,0 +1,129 @@
+{
+  "dataset": "12 manually labeled fictional transcripts, including curated phrases and explicit unknowns; same-template evaluation, not independent human quality assessment",
+  "exact_expected_message": {
+    "correct": 12,
+    "total": 12
+  },
+  "supported_translation_exact": {
+    "correct": 6,
+    "total": 6
+  },
+  "latency_ms": {
+    "generation_median": 0.06910000229254365,
+    "api_end_to_end_median": 12.165949970949441
+  },
+  "duplicate_delivery": {
+    "concurrent_confirmations": 8,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "inbox_delivery_events": 1
+  },
+  "speech_word_error_rate": null,
+  "speech_limitation": "No recorded speech dataset or live microphone samples; browser/device STT WER is not measured.",
+  "samples": [
+    {
+      "transcript": "Water... want",
+      "target": "original",
+      "expected": "I would like some water.",
+      "actual": "I would like some water.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "Son... call",
+      "target": "original",
+      "expected": "I would like to call my son.",
+      "actual": "I would like to call my son.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "Tomorrow doctor?",
+      "target": "original",
+      "expected": "Do I have a doctor's appointment tomorrow?",
+      "actual": "Do I have a doctor's appointment tomorrow?",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "தண்ணீர் வேண்டும்",
+      "target": "en",
+      "expected": "I would like some water.",
+      "actual": "I would like some water.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "water want",
+      "target": "ta",
+      "expected": "எனக்குத் தண்ணீர் வேண்டும்.",
+      "actual": "எனக்குத் தண்ணீர் வேண்டும்.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "உதவி வேண்டும்",
+      "target": "en",
+      "expected": "I would like some help.",
+      "actual": "I would like some help.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "repeat please",
+      "target": "ta",
+      "expected": "தயவுசெய்து மீண்டும் சொல்லுங்கள்.",
+      "actual": "தயவுசெய்து மீண்டும் சொல்லுங்கள்.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "தண்ணீர் want",
+      "target": "en",
+      "expected": "I would like some water.",
+      "actual": "I would like some water.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "Please bring the fictional blue book.",
+      "target": "original",
+      "expected": "Please bring the fictional blue book.",
+      "actual": "Please bring the fictional blue book.",
+      "exact": true,
+      "clarification_required": false
+    },
+    {
+      "transcript": "call them",
+      "target": "original",
+      "expected": "call them",
+      "actual": "call them",
+      "exact": true,
+      "clarification_required": true
+    },
+    {
+      "transcript": "Unknown fictional purple chair",
+      "target": "ta",
+      "expected": "Unknown fictional purple chair",
+      "actual": "Unknown fictional purple chair",
+      "exact": true,
+      "clarification_required": true
+    },
+    {
+      "transcript": "ஓய்வு வேண்டும்",
+      "target": "en",
+      "expected": "I would like to rest.",
+      "actual": "I would like to rest.",
+      "exact": true,
+      "clarification_required": false
+    }
+  ]
+}

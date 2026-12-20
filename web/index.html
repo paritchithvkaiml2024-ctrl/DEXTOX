@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dextox</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/app.js"></script>
+<script defer src="/assets/intelligence.js"></script>
+<script defer src="/assets/payments.js"></script>
+<script defer src="/assets/shell.js"></script>
+</head>
+<body>
+<header><span class="brand">Dextox</span><button id="logout" class="secondary" hidden>Sign out</button></header>
+<a class="skip-link" href="#workspace-home">Skip to dashboard navigation</a>
+<main>
+<section id="workspace-home" class="panel" hidden tabindex="-1" aria-label="Dashboard navigation">
+  <h1>Your Dextox dashboard</h1>
+  <p id="workspace-role" role="status"></p>
+  <nav id="workspace-navigation" aria-label="Modules"></nav>
+  <details><summary>Language and accessibility settings</summary>
+    <label>Interface text size<select id="workspace-size"><option value="normal">Standard</option><option value="large">Large</option><option value="larger">Extra large</option></select></label>
+    <label><input id="workspace-contrast" type="checkbox">High contrast</label>
+    <label>Voice language<select id="workspace-language"><option value="en-IN">English</option><option value="ta-IN">தமிழ்</option></select></label>
+    <p>Voice availability depends on your browser. Navigation changes no task progress and sends no messages.</p>
+    <button id="workspace-listen" type="button">Speak a navigation command</button>
+    <button id="workspace-stop" type="button">Stop voice and audio</button>
+    <p id="workspace-status" role="status" aria-live="polite"></p>
+  </details>
+</section>
+<section id="login" class="panel welcome">
+  <h1>Welcome to Dextox</h1>
+  <form id="login-form">
+    <label for="token">Access token</label>
+    <input id="token" type="password" required autocomplete="off">
+    <button>Continue</button>
+  </form>
+</section>
+<section id="patient" hidden>
+  <div class="panel companion">
+    <div id="avatar" class="avatar" aria-hidden="true"><span></span><span></span></div>
+    <h1>Memory companion</h1>
+    <p id="reply" role="status" aria-live="polite">Ask me about a person, place, or object.</p>
+    <p id="answer-source"></p>
+    <form id="turn-form">
+      <label for="message">Your question</label>
+      <label>Voice language<select id="memory-language"><option value="en-IN">English</option><option value="ta-IN">தமிழ் — Tamil</option></select></label>
+      <label>Memory type<select id="memory-category"><option value="">All approved memories</option><option value="person">People</option><option value="object">Objects</option><option value="place">Places</option><option value="event">Events</option><option value="routine">Routines</option><option value="relationship">Relationships</option></select></label>
+      <div class="row"><input id="message" maxlength="650" placeholder="Who is Jill?"><button>Ask</button></div>
+    </form>
+    <div class="actions">
+      <button id="listen" class="secondary" hidden>Speak a question</button>
+      <button id="stop-listening" class="secondary" hidden>Stop listening</button>
+      <button id="read" class="secondary" hidden>Read aloud</button>
+      <button id="stop-reading" class="secondary" hidden>Stop reading</button>
+      <button id="camera" class="secondary" hidden>Turn on camera</button>
+      <button id="scan" hidden>Scan scene</button>
+      <button id="memory-help" type="button">Ask caregiver for help</button>
+    </div>
+    <p id="voice-status" role="status" aria-live="polite">You can always type your question.</p>
+    <video id="preview" autoplay playsinline muted hidden aria-label="Camera preview"></video>
+    <canvas id="frame" hidden></canvas>
+  </div>
+</section>
+<section id="caregiver" hidden>
+  <h1>Caregiver dashboard</h1>
+  <p id="retention"></p>
+  <div class="dashboard">
+    <section class="panel">
+      <h2 id="editor-title">New memory</h2>
+      <form id="memory-form">
+        <label>Subject<input name="subject" required maxlength="120"></label>
+        <label>Category<select name="category"><option>person</option><option>object</option><option>place</option><option>reminder</option><option>event</option><option>relationship</option><option>routine</option></select></label>
+        <label>Relationship<input name="relationship" maxlength="80"></label>
+        <label>Approved description<textarea name="description" required maxlength="450" rows="3"></textarea></label>
+        <label>Aliases, separated by commas<input name="aliases" maxlength="600"></label>
+        <label>Source<input name="source" required maxlength="120" value="Caregiver"></label>
+        <label>Face profile<select name="profile_id"><option value="">None</option></select></label>
+        <label class="check"><input name="approved" type="checkbox">Caregiver approved</label>
+        <label class="check"><input name="visible" type="checkbox">Visible to patient</label>
+        <label class="check"><input name="active" type="checkbox" checked>Active</label>
+        <label id="groq-option" class="check" hidden><input name="allow_groq" type="checkbox">Allow subject and description to be sent to Groq</label>
+        <div class="actions"><button>Save memory</button><button type="button" id="cancel-memory-edit" class="secondary" hidden>Cancel edit</button></div>
+      </form>
+    </section>
+    <div class="stack">
+      <section class="panel"><h2>Saved memories</h2><div id="memories"></div></section>
+      <section class="panel">
+        <h2>Face profiles</h2>
+        <div id="profiles"></div>
+        <p id="vision-off">Camera recognition is disabled.</p>
+        <form id="enroll-form" hidden>
+          <label>Registration<select name="profile_identity"><option value="">Register a new person</option></select></label>
+          <label>Name<input name="name" required maxlength="120"></label>
+          <label>Enrollment photograph<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+          <label class="check"><input type="checkbox" name="consent" required>I have authorization and the person’s consent.</label>
+          <button>Enroll profile</button>
+        </form>
+      </section>
+      <details class="panel"><summary>Recent access and changes</summary><ol id="audit"></ol></details>
+      <section class="panel"><h2>Relationships</h2>
+        <form id="relationship-form">
+          <label>Subject<input name="subject" required maxlength="120"></label>
+          <label>Relationship<input name="predicate" required maxlength="80"></label>
+          <label>Object or person<input name="object" required maxlength="120"></label>
+          <label>Source<input name="source" required maxlength="120"></label>
+          <label><input name="approved" type="checkbox">Approved</label>
+          <label><input name="visible" type="checkbox">Visible to patient</label>
+          <label><input name="active" type="checkbox" checked>Active</label>
+          <button>Save relationship</button><button type="button" id="clear-relationship">New relationship</button>
+        </form><div id="relationship-records"></div>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="assistance" class="panel" hidden>
+  <h2>Reminders and optional suggestions</h2>
+  <section aria-label="Guided activities">
+    <h3>Guided activities</h3>
+    <p id="guidance-status" role="status" aria-live="polite"></p>
+    <form id="activity-form" hidden>
+      <h4 id="activity-editor-title">New activity</h4>
+      <label>Activity title<input name="title" required maxlength="120"></label>
+      <label>Session expiry (minutes)<input name="session_minutes" type="number" min="5" max="10080" value="1440" required></label>
+      <label>Source<input name="source" required maxlength="120" value="Caregiver"></label>
+      <label>Approved steps, one per line: main text | simpler text | help | installed picture path | picture description | required YOLO labels (comma separated) | allow skip yes/no. Optional fields may be blank. Use only approved non-hazardous daily activities; never enter medical or medication instructions here.
+        <textarea name="steps" rows="5" required></textarea></label>
+      <label class="check"><input name="approved" type="checkbox">Caregiver approved</label>
+      <label class="check"><input name="visible" type="checkbox">Visible to patient</label>
+      <label class="check"><input name="active" type="checkbox" checked>Active</label>
+      <button>Save activity</button><button id="reset-activity" type="button" class="secondary">Clear editor</button>
+    </form>
+    <div id="activity-list"></div>
+    <div id="caregiver-guidance-review" hidden>
+      <form id="caregiver-guidance-preference">
+        <label>Configured assistance level<select name="level"><option value="concise">Concise</option><option value="standard">Standard</option><option value="guided">More guidance</option></select></label>
+        <label><input name="large_text" type="checkbox">Larger instruction text</label>
+        <button>Save configured guidance preference</button>
+      </form>
+      <h4>Activity history and assistance requests</h4><div id="caregiver-session-history"></div>
+      <p>Requests are in-app only. Reviewing them sends no messages and never advances a patient's step.</p>
+    </div>
+    <div id="patient-guidance" hidden>
+      <form id="preference-form">
+        <label>Your assistance level<select name="level"><option value="concise">Concise</option><option value="standard">Standard</option><option value="guided">More guidance</option></select></label>
+        <button>Save my preference</button>
+      </form>
+      <p>Help or simpler explanation changes only the current step's presentation, not your saved preference.</p>
+      <div id="session-list"></div>
+      <p id="guidance-instruction" role="status" aria-live="polite"></p>
+      <p id="guidance-objects" role="status" aria-live="polite"></p>
+      <button id="guidance-scan" type="button">Check objects for this step</button>
+      <label><input id="guidance-live" type="checkbox">Enable live object checks every 3 seconds while this step is active. Camera images are processed but not saved.</label>
+      <img id="guidance-picture" hidden alt="">
+      <button id="read-step" type="button" hidden>Read this instruction aloud</button>
+      <button id="stop-step-audio" type="button" hidden>Stop instruction audio</button>
+      <label class="check"><input id="large-text" type="checkbox">Use larger text (save with my preference)</label>
+      <div id="guidance-actions" class="actions"></div>
+      <form id="guidance-command-form">
+        <label><input id="guidance-use-llm" type="checkbox">Optionally verify the caregiver-approved simpler wording with configured Groq (sends that wording). Approved local wording remains the fallback.</label>
+        <label>Activity command<input id="guidance-command" maxlength="100" autocomplete="off"></label>
+        <button>Send activity command</button>
+        <label class="check"><input id="voice-guidance-mode" type="checkbox">Put speech into activity commands instead of questions</label>
+      </form>
+      <p>Supported phrases: confirm step, help, repeat, simpler explanation, pause activity, resume activity, complete activity, restart activity, dismiss activity, skip step, cancel activity, request activity help. Speech fills the command; review it before sending. Skip requires an approved optional step and explicit confirmation.</p>
+    </div>
+    <button id="refresh-guidance" class="secondary">Refresh activities</button>
+  </section>
+  <p>Updates every 30 seconds while signed in. These are in-app items, not push notifications.</p>
+  <button id="refresh-assistance" class="secondary">Refresh reminders</button>
+  <p id="assistance-status" role="status" aria-live="polite"></p>
+  <form id="reminder-form" hidden>
+    <h3 id="reminder-editor-title">New reminder</h3>
+    <label>Title<input name="title" required maxlength="120"></label>
+    <label>Due date and time (your device timezone)<input name="due_at" type="datetime-local" required></label>
+    <label class="check"><input name="approved" type="checkbox">Caregiver approved</label>
+    <label class="check"><input name="visible" type="checkbox">Visible to patient</label>
+    <div class="actions"><button>Save reminder</button><button id="cancel-reminder-edit" type="button" class="secondary">Clear editor</button></div>
+  </form>
+  <h3>Your reminders</h3><div id="reminder-list"></div>
+  <h3>Optional suggestions</h3><div id="suggestion-list"></div>
+  <div id="feedback-review" hidden><h3>Feedback review</h3><div id="feedback-list"></div></div>
+</section>
+<p id="status" role="alert"></p>
+<section id="intelligence" class="panel" hidden>
+  <h2>Choices and communication</h2>
+  <button id="refresh-intelligence" type="button">Refresh choices and messages</button>
+  <p id="intelligence-status" role="status" aria-live="polite"></p>
+  <div id="intelligence-caregiver" hidden>
+    <form id="choice-editor">
+      <h3>Approved choices</h3>
+      <label>Decision title<input name="title" required maxlength="120"></label>
+      <label>Choice category<select name="category"><option value="general">General</option><option value="clothing">Clothing</option><option value="entertainment">Entertainment</option><option value="activity">Daily activity</option><option value="food">Approved food</option><option value="communication">Communication preference</option><option value="belongings">Personal belongings</option><option value="routine">Approved routines</option></select></label>
+      <label>Source<input name="source" required maxlength="120"></label>
+      <label>Options, one per line: label | reason | context words (comma separated) | priority 0–10 | allowed yes/no | available yes/no | optional simple label | picture path | picture description | preferred periods (morning,afternoon,evening,night) | required observed object labels | approved activity ID
+        <textarea name="options" rows="4"></textarea></label>
+      <label><input name="approved" type="checkbox">Approved</label>
+      <label><input name="visible" type="checkbox">Visible</label>
+      <label><input name="active" type="checkbox" checked>Active</label>
+      <button>Save choice set</button><button id="clear-choice" type="button">New choice set</button>
+    </form>
+    <form id="contact-editor">
+      <h3>Approved in-app contacts</h3>
+      <p>All contacts here route to this account's caregiver inbox, not an external address.</p>
+      <label>Name<input name="name" required maxlength="120"></label>
+      <label>Source<input name="source" required maxlength="120"></label>
+      <label><input name="approved" type="checkbox">Approved</label>
+      <label><input name="visible" type="checkbox">Visible</label>
+      <label><input name="active" type="checkbox" checked>Active</label>
+      <button>Save contact</button><button id="clear-contact" type="button">New contact</button>
+    </form>
+    <div id="intelligence-records"></div>
+    <h3>Assigned-patient choice management</h3>
+    <p>Use Edit / revoke above to manage suitability and restrictions. Existing guided activities configure approved routines. Patient confirmation is always required for selections and help messages.</p>
+    <button id="caregiver-disable-learning" type="button">Disable personalization</button>
+    <button id="caregiver-reset-learning" type="button">Reset learned preferences</button>
+    <label>Option in the edited decision<select id="caregiver-option"></select></label>
+    <label>Correction weight<input id="caregiver-weight" type="number" min="-5" max="5" value="0"></label>
+    <button id="caregiver-correct-learning" type="button">Correct preference for current decision</button>
+    <p>Corrections use the decision selected for editing. Caregivers cannot enable patient personalization or confirm choices on a patient's behalf.</p>
+    <h4>Preference history</h4><pre id="caregiver-preference-history"></pre>
+    <h4>Recommendation explanations</h4><pre id="caregiver-choice-history"></pre>
+    <h4>Confirmed choice assistance requests</h4><pre id="caregiver-choice-assistance"></pre>
+    <h4>Relevant activity</h4><pre id="caregiver-choice-audit"></pre>
+  </div>
+  <div id="intelligence-patient" hidden>
+    <form id="choice-request">
+      <h3>Help me choose</h3>
+      <label>Decision<select name="choice_id" required></select></label>
+      <label>Context (optional)<input name="context" maxlength="300" placeholder="For example: warm, indoors"></label>
+      <label>Environment you report (optional)<input name="environment" maxlength="120"></label>
+      <label><input name="use_llm" type="checkbox">Optionally verify approved labels and explanations with configured Groq. Ranking remains deterministic.</label>
+      <button>Show optional choices</button>
+    </form>
+    <div id="choice-results"></div>
+    <div id="choice-sessions" aria-label="Saved choice sessions"></div>
+    <form id="choice-command-form">
+      <label>Reviewed choice command<input id="choice-command" maxlength="100"></label><button>Send choice command</button>
+      <label><input id="voice-choice-mode" type="checkbox">Put speech into choice commands for review</label>
+      <button id="dictate-choice" type="button">Dictate choice command</button>
+      <p>Say: select first option, select second option, confirm choice, go back, show another option, repeat options, explain recommendation, simplify choices, reject first option, reject second option, reject both options, cancel choices, ask caregiver. Speech only fills the command for review; sending a selection opens a review screen, and confirmation is a separate explicit action. Ask caregiver creates an unsent draft using the recipient selected below.</p>
+    </form>
+    <details><summary>My choice preferences and history</summary>
+      <p>Only voluntary like/dislike feedback teaches preferences; selecting without feedback does not. Disabling personalization stops applying learned weights. Reset stops using earlier feedback; history remains until retention expiry.</p>
+      <label><input id="choice-personalization" type="checkbox" checked>Use my explicitly provided preference feedback</label>
+      <button id="save-choice-consent" type="button">Save personalization setting</button>
+      <button id="reset-choice-preferences" type="button">Reset learned preferences</button>
+      <label>Option to correct<select id="preference-option"></select></label>
+      <label>My weight (-5 to 5)<input id="preference-weight" type="number" min="-5" max="5" value="0"></label>
+      <button id="correct-choice-preference" type="button">Correct my preference for selected decision</button>
+      <button id="show-choice-history" type="button">Show preference and selection history</button>
+      <pre id="choice-preference-history"></pre>
+    </details>
+    <label>Optional preference feedback (used for learning when personalization is enabled)<select id="choice-feedback"><option value="">No feedback</option><option value="like">I like this</option><option value="dislike">I dislike this</option></select></label>
+    <form id="communication-form">
+      <h3>Prepare a message</h3>
+      <p>This is an internal caregiver inbox, not an emergency service. Contact names do not enable phone calls or external delivery.</p>
+      <div id="communication-templates" aria-label="Frequently used phrases"></div>
+      <label>Recipient<select name="contact_id" required></select></label>
+      <label>Your words<textarea id="communication-text" name="text" required maxlength="1000"></textarea></label>
+      <label>Message language<select name="target_language"><option value="original">Keep original language</option><option value="en">English</option><option value="ta">தமிழ்</option></select></label>
+      <details><summary>Optional context I choose to include</summary>
+        <label>Approved memories (select up to five)<select name="memory_ids" multiple></select></label>
+        <label>Recent confirmed conversation<select name="context_message_id"><option value="">None</option></select></label>
+        <p>Selected context is shown for your review and shared only if you send the message. It never supplies an inferred recipient or adds facts to your words.</p>
+      </details>
+      <label><input id="voice-communication-mode" type="checkbox">Put speech into this message for review</label>
+      <button id="dictate-message" type="button">Dictate message</button>
+      <label><input name="use_llm" type="checkbox">Use configured structured drafting (sends my words to Groq)</label>
+      <p>Review and correct the transcript above before generating. Curated phrases support Tamil, English and some mixed-language input. Other translations need your correction. No message sends until you explicitly confirm the recipient and message.</p>
+      <button>Create draft for review</button>
+    </form>
+  </div>
+  <h3>In-app messages</h3><div id="communication-messages"></div>
+  <form id="communication-settings">
+    <h3>Communication privacy and language</h3>
+    <label>Default message language<select name="language"><option value="original">Original</option><option value="en">English</option><option value="ta">தமிழ்</option></select></label>
+    <label>Retain new messages for days (1–90)<input name="retention_days" type="number" min="1" max="90" value="30" required></label>
+    <p>New messages use this deadline. Old deadlines do not change. Patients can delete individual messages and their replies below. Raw audio is not stored by DEXTROX; browser speech services may process audio under browser permissions.</p>
+    <button>Save communication preferences</button>
+  </form>
+  <form id="communication-template-editor" hidden>
+    <h3>Caregiver communication template</h3>
+    <label>Template label<input name="label" maxlength="80" required></label>
+    <label>Template words<textarea name="text" maxlength="1000" required></textarea></label>
+    <label><input name="approved" type="checkbox">Approve this template for patient use</label>
+    <button>Save communication template</button>
+  </form>
+</section>
+<section id="payment-companion" class="panel" hidden aria-label="Payment companion">
+  <h2>Understand a payment</h2>
+  <p>This tool explains details only. It cannot make, approve or verify a payment. Risk indicators are not confirmed fraud.</p>
+  <p id="payment-status" role="status" aria-live="polite"></p>
+  <p id="payment-ocr-notice" role="status"></p>
+  <button id="payment-refresh" type="button">Refresh payment reviews</button>
+  <div id="payment-patient" hidden>
+    <form id="payment-form">
+      <p>Do not enter or upload PINs, OTPs, passwords, bank account numbers or full card numbers. Crop them out before uploading. Images are processed in memory and not saved.</p>
+      <label>Screenshot or receipt (optional; PNG/JPEG/WebP, up to 1.5 MB)<input id="payment-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <button id="payment-camera" type="button">Use camera (permission required)</button>
+      <button id="payment-screen" type="button">Choose a screen to capture (permission required)</button>
+      <button id="payment-capture" type="button" hidden>Capture this frame and stop camera</button>
+      <button id="payment-stop-camera" type="button" hidden>Cancel capture</button>
+      <video id="payment-video" autoplay muted playsinline hidden aria-label="Live capture preview"></video>
+      <img id="payment-preview" hidden alt="Selected transaction screenshot — verify before scanning">
+      <label>Synthetic demonstration<select id="payment-demo"><option value="familiar">₹150 fictional grocery payment</option><option value="request">₹5,000 unexpected request</option><option value="unknown">Unrecognized recipient</option><option value="blurred">Blurred screenshot</option><option value="sensitive">Fictional sensitive text</option></select></label>
+      <button id="payment-load-demo" type="button">Preview synthetic screen</button>
+      <label>Explanation language<select name="language" id="payment-language"><option value="en">English</option><option value="ta">தமிழ்</option></select></label>
+      <label><input name="share_with_caregiver" type="checkbox">Share this review with my assigned caregiver</label>
+      <label>Image type<select name="image_kind"><option value="screenshot">Payment screenshot</option><option value="receipt">Receipt</option></select></label>
+      <label>Recipient or merchant<input name="merchant" maxlength="120"></label>
+      <label>Amount<input name="amount" inputmode="decimal" maxlength="30" placeholder="250.00"></label>
+      <label>Currency<select name="currency"><option value="">Choose currency</option><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></label>
+      <label>Reference (optional; no bank or card numbers)<input name="reference" maxlength="80"></label>
+      <label>Purpose (optional)<input name="purpose" maxlength="200"></label>
+      <label>Reviewed words (optional): use labels such as Merchant: Shop, Amount: INR 250 on separate lines<textarea id="payment-text" name="text" maxlength="2000"></textarea></label>
+      <button id="payment-dictate-details" type="button">Dictate details for review</button>
+      <label><input name="use_llm" type="checkbox">Use configured language assistance (sends parsed non-secret fields only)</label>
+      <button>Scan transaction / review entered details</button>
+      <button id="payment-new" type="button">Clear for a new review</button>
+    </form>
+    <form id="payment-command-form">
+      <label>Reviewed payment command<input id="payment-command" maxlength="100"></label>
+      <button>Send reviewed command</button><button id="payment-dictate-command" type="button">Dictate command</button>
+      <p>Commands: read payment details; repeat payment explanation; cancel payment review; acknowledge transaction details; request payment help. Speech never sends a command automatically.</p>
+    </form>
+    <button id="payment-stop-audio" type="button">Stop payment audio</button>
+  </div>
+  <div id="payment-caregiver" hidden>
+    <h3>Payment review settings</h3>
+    <form id="payment-policy-form">
+      <label>Amount thresholds: one CURRENCY: amount per line<textarea name="thresholds" placeholder="INR: 1000"></textarea></label>
+      <label>Approved recipients: one exact name per line<textarea name="recipients"></textarea></label>
+      <label>Retain new summaries for days (1–90)<input name="retention_days" type="number" min="1" max="90" value="7" required></label>
+      <p>Images are never retained. Only patient-shared summaries appear here. Retention changes apply to new reviews; existing deadlines are unchanged.</p>
+      <button>Save payment review settings</button>
+    </form>
+    <p>These are review thresholds and recipient preferences, not financial authorizations. Resolve only requested reviews; patients acknowledge their own details.</p>
+    <h4>Payment review activity</h4><pre id="payment-audit"></pre>
+  </div>
+  <div id="payment-current"></div>
+  <h3>Recent payment review history</h3><div id="payment-history"></div>
+</section>
+</main>
+</body>
+</html>

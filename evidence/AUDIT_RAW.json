@@ -1,0 +1,193 @@
+{
+  "python": "3.14.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "source_inventory": [
+    {
+      "path": "app.py",
+      "lines": 952,
+      "sha256": "9279477091c1bd5b07c2e1b5d3145eeddc7bc472c00f7921ae6fac5f8358d52b"
+    },
+    {
+      "path": "backup.py",
+      "lines": 40,
+      "sha256": "e1331512f210b815fb458c3fed59ef6052f5c06e23c113d5a0bc71f70aa28147"
+    },
+    {
+      "path": "choice_support.py",
+      "lines": 288,
+      "sha256": "9b7d524ec3ce420bc0eb57ed50c1dcab93a42657fe8d6b832f75615b0a5b01a5"
+    },
+    {
+      "path": "communication.py",
+      "lines": 263,
+      "sha256": "51e5edddf6934315293f437f61ab5b1308aad6a502acbccee3011f9aba95de0a"
+    },
+    {
+      "path": "context_engine.py",
+      "lines": 160,
+      "sha256": "8ccab1654e44cd719d379f8afef1636172feea890a9d7e96d25a688765d3020e"
+    },
+    {
+      "path": "demo_release.py",
+      "lines": 13,
+      "sha256": "5cfad51f9e7aba617df78d7bf6cb1897ec187e87eebdd0683f007279fff03953"
+    },
+    {
+      "path": "dev_server.py",
+      "lines": 106,
+      "sha256": "30babc96f57924a44ccae806d3ed674246ddc53fff58594efbb45456cf6772ab"
+    },
+    {
+      "path": "graph.py",
+      "lines": 20,
+      "sha256": "d384ca261ea97fc81ff940a9a7e874308616f6ded4d14c07ab0add7ff822afd2"
+    },
+    {
+      "path": "guidance.py",
+      "lines": 193,
+      "sha256": "5891e6ef213c594b5488ff8f36583b8654e63de79ff872dc8fe55e508ed88822"
+    },
+    {
+      "path": "intelligence.py",
+      "lines": 296,
+      "sha256": "89ff51a23a4204158116cc21deab0146fc6affc162aa992651b914ee9b625ddb"
+    },
+    {
+      "path": "memory.py",
+      "lines": 407,
+      "sha256": "4915afb979a354d9973a27376aa8836b4723f4bdedabf0136df9cf13b75950f4"
+    },
+    {
+      "path": "payment_ocr.py",
+      "lines": 43,
+      "sha256": "1f454773ca75cfdc018f53552b2d2f8c967162f3d224d6b1cca6fcad3c0a8f9d"
+    },
+    {
+      "path": "payment_understanding.py",
+      "lines": 56,
+      "sha256": "572896afb6c95325fe5ca07ddba108d22f3a40c3def64be6da0039fa79e4bb94"
+    },
+    {
+      "path": "payments.py",
+      "lines": 436,
+      "sha256": "f9f6d95dd2ca0fc1ae55d72013859143183b502a4997b0879986ee75518de37e"
+    },
+    {
+      "path": "prepare_release.py",
+      "lines": 39,
+      "sha256": "3832028ba52e5b02a6ba049f350f79bc35c641be91a36d8522c8182ad5f043ee"
+    },
+    {
+      "path": "vision.py",
+      "lines": 111,
+      "sha256": "d35cba0664f582c78d9fefba60b6bb8bfb292e38e127d8575092b6f61e893f6e"
+    },
+    {
+      "path": "web\\app.js",
+      "lines": 798,
+      "sha256": "d42eb88b4bd4e069b5d1bb61f1a3ea4faa8939285f4b783a265969e5284d78d0"
+    },
+    {
+      "path": "web\\index.html",
+      "lines": 347,
+      "sha256": "8427850fec078295f2e1e6d684c823c9bda1825cf8d6ea16914cf31583169295"
+    },
+    {
+      "path": "web\\intelligence.js",
+      "lines": 416,
+      "sha256": "738feed3770222e6fb380849dab7bf8d6ee9a0ede9820c0c0e5fc15f628ba484"
+    },
+    {
+      "path": "web\\payments.js",
+      "lines": 177,
+      "sha256": "3084c4a574e5bd2cdc5f07d5449b3d5b06bc4bda8d71b40569f907aa6773f866"
+    },
+    {
+      "path": "web\\shell.js",
+      "lines": 29,
+      "sha256": "e4d8c4b4b9d1f66e4b644d0dc3a2298ac1704360cdc67e5d5b6ede4a6a49fbf7"
+    },
+    {
+      "path": "web\\style.css",
+      "lines": 67,
+      "sha256": "15bda67442623ce4f6b2e553abde9259f00942cb4f562cac811069047d0fbb8d"
+    }
+  ],
+  "tests": {
+    "total": 126,
+    "passed": 126,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "seconds": 46.344121400034055
+  },
+  "node": [
+    {
+      "command": [
+        "node",
+        "tests/test_auth_ui.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": "Authentication UI regressions passed: isolated storage, module failure, expiry, failed login, offline logout, reset collision.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "tests/test_voice.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": "Voice adapter checks passed: fallback, cancellation, late-result rejection, reviewed command routing, logout.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "tests/test_payment_ui.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": "Payment capture checks passed: explicit consent, competing permission results, cancellation, track cleanup.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "web/shell.js"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "database": {
+    "path": "C:\\Users\\DELL\\Downloads\\dextox-workflow(4)\\dextox\\.dev-demo\\database\\records.sqlite3",
+    "schema_version": 6,
+    "integrity": "ok",
+    "tables": [
+      "records",
+      "audit",
+      "revoked_tokens",
+      "audit_events",
+      "record_versions",
+      "credentials",
+      "assignments",
+      "reminders",
+      "item_feedback",
+      "activity_sessions",
+      "assistance_preferences"
+    ],
+    "foreign_keys": [],
+    "record_count": 29
+  },
+  "models": {
+    "torch": false,
+    "facenet_pytorch": false,
+    "ultralytics": false,
+    "fastembed": false,
+    "qdrant_client": false,
+    "rapidocr_onnxruntime": true,
+    "onnxruntime": true
+  }
+}

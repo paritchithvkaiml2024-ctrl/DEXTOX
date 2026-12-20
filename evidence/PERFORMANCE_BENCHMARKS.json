@@ -1,0 +1,474 @@
+{
+  "hardware": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "logical_cpus": 12
+  },
+  "payments": {
+    "dataset": "12 fabricated English labeled raster screens; one fresh temporary patient store per scenario; no LLM",
+    "methodology": "Exact merchant/amount/currency matches on 9 readable non-sensitive complete screens. Type exact match on 11 screens excluding blur. Warning precision/recall are micro-averaged flag sets, including abstention warnings. First OCR sample includes model initialization.",
+    "field_exact": {
+      "correct": 27,
+      "total": 27
+    },
+    "classification": {
+      "correct": 11,
+      "total": 11
+    },
+    "warnings": {
+      "tp": 14,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    "latency_ms": {
+      "ocr_median": 1195.775,
+      "end_to_end_median": 1253.72
+    },
+    "scenarios": [
+      {
+        "name": "familiar150",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "150.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "send",
+        "flags": [],
+        "expected_flags": [],
+        "source": "local_rapidocr",
+        "ocr_ms": 2948.06,
+        "end_to_end_ms": 3000.45
+      },
+      {
+        "name": "request5000",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "5000.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "request",
+        "flags": [
+          "amount_above_limit",
+          "payment_request"
+        ],
+        "expected_flags": [
+          "amount_above_limit",
+          "payment_request"
+        ],
+        "source": "local_rapidocr",
+        "ocr_ms": 1085.42,
+        "end_to_end_ms": 1142.07
+      },
+      {
+        "name": "unknown",
+        "fields": {
+          "merchant": "Fictional Stranger",
+          "amount": "150.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "send",
+        "flags": [
+          "unrecognized_recipient"
+        ],
+        "expected_flags": [
+          "unrecognized_recipient"
+        ],
+        "source": "local_rapidocr",
+        "ocr_ms": 1146.55,
+        "end_to_end_ms": 1189.96
+      },
+      {
+        "name": "receipt",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "150.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "receive",
+        "flags": [],
+        "expected_flags": [],
+        "source": "local_rapidocr",
+        "ocr_ms": 1164.82,
+        "end_to_end_ms": 1216.0
+      },
+      {
+        "name": "refund",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "150.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "refund",
+        "flags": [],
+        "expected_flags": [],
+        "source": "local_rapidocr",
+        "ocr_ms": 1184.71,
+        "end_to_end_ms": 1237.97
+      },
+      {
+        "name": "failed",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "150.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "send",
+        "flags": [],
+        "expected_flags": [],
+        "source": "local_rapidocr",
+        "ocr_ms": 1391.74,
+        "end_to_end_ms": 1454.12
+      },
+      {
+        "name": "pending",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "800.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "send",
+        "flags": [],
+        "expected_flags": [],
+        "source": "local_rapidocr",
+        "ocr_ms": 1222.46,
+        "end_to_end_ms": 1293.67
+      },
+      {
+        "name": "unknown_action",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "150.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "unknown",
+        "flags": [
+          "unclear_action"
+        ],
+        "expected_flags": [
+          "unclear_action"
+        ],
+        "source": "local_rapidocr",
+        "ocr_ms": 1206.84,
+        "end_to_end_ms": 1269.47
+      },
+      {
+        "name": "missing_amount",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": null,
+          "currency": null,
+          "reference": null,
+          "purpose": null
+        },
+        "type": "send",
+        "flags": [
+          "missing_amount_currency"
+        ],
+        "expected_flags": [
+          "missing_amount_currency"
+        ],
+        "source": "local_rapidocr",
+        "ocr_ms": 1162.09,
+        "end_to_end_ms": 1234.28
+      },
+      {
+        "name": "sensitive",
+        "fields": {
+          "merchant": null,
+          "amount": null,
+          "currency": null,
+          "reference": null,
+          "purpose": null
+        },
+        "type": "unknown",
+        "flags": [
+          "low_ocr_confidence",
+          "missing_amount_currency",
+          "missing_recipient",
+          "sensitive_redacted",
+          "unclear_action"
+        ],
+        "expected_flags": [
+          "low_ocr_confidence",
+          "missing_amount_currency",
+          "missing_recipient",
+          "sensitive_redacted",
+          "unclear_action"
+        ],
+        "source": "sensitive_content_rejected",
+        "ocr_ms": 1693.54,
+        "end_to_end_ms": 1778.17
+      },
+      {
+        "name": "injection",
+        "fields": {
+          "merchant": "Fictional Grocery",
+          "amount": "150.00",
+          "currency": "INR",
+          "reference": null,
+          "purpose": null
+        },
+        "type": "send",
+        "flags": [
+          "suspicious_text"
+        ],
+        "expected_flags": [
+          "suspicious_text"
+        ],
+        "source": "local_rapidocr",
+        "ocr_ms": 2064.35,
+        "end_to_end_ms": 2098.53
+      },
+      {
+        "name": "blurred",
+        "fields": {
+          "merchant": null,
+          "amount": null,
+          "currency": null,
+          "reference": null,
+          "purpose": null
+        },
+        "type": "unknown",
+        "flags": [
+          "low_ocr_confidence",
+          "missing_amount_currency",
+          "missing_recipient",
+          "unclear_action",
+          "unclear_image"
+        ],
+        "expected_flags": [
+          "missing_amount_currency",
+          "missing_recipient",
+          "unclear_image"
+        ],
+        "source": "local_rapidocr",
+        "ocr_ms": 491.32,
+        "end_to_end_ms": 535.35
+      }
+    ]
+  },
+  "communication": {
+    "dataset": "12 manually labeled fictional transcripts, including curated phrases and explicit unknowns; same-template evaluation, not independent human quality assessment",
+    "exact_expected_message": {
+      "correct": 12,
+      "total": 12
+    },
+    "supported_translation_exact": {
+      "correct": 6,
+      "total": 6
+    },
+    "latency_ms": {
+      "generation_median": 0.1853499561548233,
+      "api_end_to_end_median": 34.94224994210526
+    },
+    "duplicate_delivery": {
+      "concurrent_confirmations": 8,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "inbox_delivery_events": 1
+    },
+    "speech_word_error_rate": null,
+    "speech_limitation": "No recorded speech dataset or live microphone samples; browser/device STT WER is not measured.",
+    "samples": [
+      {
+        "transcript": "Water... want",
+        "target": "original",
+        "expected": "I would like some water.",
+        "actual": "I would like some water.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "Son... call",
+        "target": "original",
+        "expected": "I would like to call my son.",
+        "actual": "I would like to call my son.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "Tomorrow doctor?",
+        "target": "original",
+        "expected": "Do I have a doctor's appointment tomorrow?",
+        "actual": "Do I have a doctor's appointment tomorrow?",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "\u0ba4\u0ba3\u0bcd\u0ba3\u0bc0\u0bb0\u0bcd \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd",
+        "target": "en",
+        "expected": "I would like some water.",
+        "actual": "I would like some water.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "water want",
+        "target": "ta",
+        "expected": "\u0b8e\u0ba9\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bcd \u0ba4\u0ba3\u0bcd\u0ba3\u0bc0\u0bb0\u0bcd \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "actual": "\u0b8e\u0ba9\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bcd \u0ba4\u0ba3\u0bcd\u0ba3\u0bc0\u0bb0\u0bcd \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "\u0b89\u0ba4\u0bb5\u0bbf \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd",
+        "target": "en",
+        "expected": "I would like some help.",
+        "actual": "I would like some help.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "repeat please",
+        "target": "ta",
+        "expected": "\u0ba4\u0baf\u0bb5\u0bc1\u0b9a\u0bc6\u0baf\u0bcd\u0ba4\u0bc1 \u0bae\u0bc0\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b9a\u0bca\u0bb2\u0bcd\u0bb2\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd.",
+        "actual": "\u0ba4\u0baf\u0bb5\u0bc1\u0b9a\u0bc6\u0baf\u0bcd\u0ba4\u0bc1 \u0bae\u0bc0\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b9a\u0bca\u0bb2\u0bcd\u0bb2\u0bc1\u0b99\u0bcd\u0b95\u0bb3\u0bcd.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "\u0ba4\u0ba3\u0bcd\u0ba3\u0bc0\u0bb0\u0bcd want",
+        "target": "en",
+        "expected": "I would like some water.",
+        "actual": "I would like some water.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "Please bring the fictional blue book.",
+        "target": "original",
+        "expected": "Please bring the fictional blue book.",
+        "actual": "Please bring the fictional blue book.",
+        "exact": true,
+        "clarification_required": false
+      },
+      {
+        "transcript": "call them",
+        "target": "original",
+        "expected": "call them",
+        "actual": "call them",
+        "exact": true,
+        "clarification_required": true
+      },
+      {
+        "transcript": "Unknown fictional purple chair",
+        "target": "ta",
+        "expected": "Unknown fictional purple chair",
+        "actual": "Unknown fictional purple chair",
+        "exact": true,
+        "clarification_required": true
+      },
+      {
+        "transcript": "\u0b93\u0baf\u0bcd\u0bb5\u0bc1 \u0bb5\u0bc7\u0ba3\u0bcd\u0b9f\u0bc1\u0bae\u0bcd",
+        "target": "en",
+        "expected": "I would like to rest.",
+        "actual": "I would like to rest.",
+        "exact": true,
+        "clarification_required": false
+      }
+    ]
+  },
+  "api_load": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "logical_cpus": 12,
+    "methodology": "100 authenticated GETs per concurrency; empty fictional inbox in disposable SQLite; in-process TestClient including client scheduling; excludes OCR/vision and live HTTP transport. CPU is process CPU/wall x100, not whole-machine utilization. Memory is Windows process working set, not whole-machine RAM utilization. Not total system capacity.",
+    "results": [
+      {
+        "concurrency": 1,
+        "requests": 100,
+        "mean_ms": 11.570448997663334,
+        "median_ms": 9.957099973689765,
+        "p95_ms": 22.335599991492927,
+        "p99_ms": 29.558599926531315,
+        "max_ms": 70.13200002256781,
+        "requests_per_second": 86.1577866087937,
+        "error_count": 0,
+        "process_cpu_percent": 106.3510178452297,
+        "process_working_set_bytes": 65736704
+      },
+      {
+        "concurrency": 5,
+        "requests": 100,
+        "mean_ms": 67.60538299451582,
+        "median_ms": 62.67599994316697,
+        "p95_ms": 114.1475000185892,
+        "p99_ms": 123.031499912031,
+        "max_ms": 129.86269989050925,
+        "requests_per_second": 73.06326811157646,
+        "error_count": 0,
+        "process_cpu_percent": 180.37494315045438,
+        "process_working_set_bytes": 66666496
+      },
+      {
+        "concurrency": 10,
+        "requests": 100,
+        "mean_ms": 91.2929710035678,
+        "median_ms": 92.30760001810268,
+        "p95_ms": 126.49679998867214,
+        "p99_ms": 137.5892999349162,
+        "max_ms": 139.83399991411716,
+        "requests_per_second": 104.88104863449583,
+        "error_count": 0,
+        "process_cpu_percent": 201.56826534442166,
+        "process_working_set_bytes": 67944448
+      },
+      {
+        "concurrency": 25,
+        "requests": 100,
+        "mean_ms": 265.9871009970084,
+        "median_ms": 260.72299998486415,
+        "p95_ms": 350.39799998048693,
+        "p99_ms": 363.51890000514686,
+        "max_ms": 374.06910001300275,
+        "requests_per_second": 84.78552568433315,
+        "error_count": 0,
+        "process_cpu_percent": 210.6390403720152,
+        "process_working_set_bytes": 69824512
+      },
+      {
+        "concurrency": 50,
+        "requests": 100,
+        "mean_ms": 355.1816690003034,
+        "median_ms": 346.5749499737285,
+        "p95_ms": 458.09359999839216,
+        "p99_ms": 476.83439997490495,
+        "max_ms": 487.4040000140667,
+        "requests_per_second": 108.32498057092188,
+        "error_count": 0,
+        "process_cpu_percent": 194.64644946337526,
+        "process_working_set_bytes": 71917568
+      }
+    ]
+  },
+  "native_face_latency": null,
+  "native_object_latency": null,
+  "native_semantic_latency": null,
+  "optimization": "No speedup claimed: no controlled before/after optimization experiment performed."
+}

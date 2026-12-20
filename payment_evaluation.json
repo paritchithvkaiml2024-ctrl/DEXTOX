@@ -1,0 +1,261 @@
+{
+  "dataset": "12 fabricated English labeled raster screens; one fresh temporary patient store per scenario; no LLM",
+  "methodology": "Exact merchant/amount/currency matches on 9 readable non-sensitive complete screens. Type exact match on 11 screens excluding blur. Warning precision/recall are micro-averaged flag sets, including abstention warnings. First OCR sample includes model initialization.",
+  "field_exact": {
+    "correct": 27,
+    "total": 27
+  },
+  "classification": {
+    "correct": 11,
+    "total": 11
+  },
+  "warnings": {
+    "tp": 14,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.875,
+    "recall": 1.0
+  },
+  "latency_ms": {
+    "ocr_median": 1370.335,
+    "end_to_end_median": 1440.425
+  },
+  "scenarios": [
+    {
+      "name": "familiar150",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "150.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "send",
+      "flags": [],
+      "expected_flags": [],
+      "source": "local_rapidocr",
+      "ocr_ms": 2496.78,
+      "end_to_end_ms": 2535.47
+    },
+    {
+      "name": "request5000",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "5000.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "request",
+      "flags": [
+        "amount_above_limit",
+        "payment_request"
+      ],
+      "expected_flags": [
+        "amount_above_limit",
+        "payment_request"
+      ],
+      "source": "local_rapidocr",
+      "ocr_ms": 1164.64,
+      "end_to_end_ms": 1218.57
+    },
+    {
+      "name": "unknown",
+      "fields": {
+        "merchant": "Fictional Stranger",
+        "amount": "150.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "send",
+      "flags": [
+        "unrecognized_recipient"
+      ],
+      "expected_flags": [
+        "unrecognized_recipient"
+      ],
+      "source": "local_rapidocr",
+      "ocr_ms": 1265.25,
+      "end_to_end_ms": 1309.1
+    },
+    {
+      "name": "receipt",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "150.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "receive",
+      "flags": [],
+      "expected_flags": [],
+      "source": "local_rapidocr",
+      "ocr_ms": 1401.32,
+      "end_to_end_ms": 1463.1
+    },
+    {
+      "name": "refund",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "150.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "refund",
+      "flags": [],
+      "expected_flags": [],
+      "source": "local_rapidocr",
+      "ocr_ms": 1148.44,
+      "end_to_end_ms": 1193.8
+    },
+    {
+      "name": "failed",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "150.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "send",
+      "flags": [],
+      "expected_flags": [],
+      "source": "local_rapidocr",
+      "ocr_ms": 1339.35,
+      "end_to_end_ms": 1392.91
+    },
+    {
+      "name": "pending",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "800.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "send",
+      "flags": [],
+      "expected_flags": [],
+      "source": "local_rapidocr",
+      "ocr_ms": 1489.7,
+      "end_to_end_ms": 1564.07
+    },
+    {
+      "name": "unknown_action",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "150.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "unknown",
+      "flags": [
+        "unclear_action"
+      ],
+      "expected_flags": [
+        "unclear_action"
+      ],
+      "source": "local_rapidocr",
+      "ocr_ms": 1466.43,
+      "end_to_end_ms": 1538.18
+    },
+    {
+      "name": "missing_amount",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": null,
+        "currency": null,
+        "reference": null,
+        "purpose": null
+      },
+      "type": "send",
+      "flags": [
+        "missing_amount_currency"
+      ],
+      "expected_flags": [
+        "missing_amount_currency"
+      ],
+      "source": "local_rapidocr",
+      "ocr_ms": 1334.37,
+      "end_to_end_ms": 1417.75
+    },
+    {
+      "name": "sensitive",
+      "fields": {
+        "merchant": null,
+        "amount": null,
+        "currency": null,
+        "reference": null,
+        "purpose": null
+      },
+      "type": "unknown",
+      "flags": [
+        "low_ocr_confidence",
+        "missing_amount_currency",
+        "missing_recipient",
+        "sensitive_redacted",
+        "unclear_action"
+      ],
+      "expected_flags": [
+        "low_ocr_confidence",
+        "missing_amount_currency",
+        "missing_recipient",
+        "sensitive_redacted",
+        "unclear_action"
+      ],
+      "source": "sensitive_content_rejected",
+      "ocr_ms": 1816.23,
+      "end_to_end_ms": 1872.02
+    },
+    {
+      "name": "injection",
+      "fields": {
+        "merchant": "Fictional Grocery",
+        "amount": "150.00",
+        "currency": "INR",
+        "reference": null,
+        "purpose": null
+      },
+      "type": "send",
+      "flags": [
+        "suspicious_text"
+      ],
+      "expected_flags": [
+        "suspicious_text"
+      ],
+      "source": "local_rapidocr",
+      "ocr_ms": 2097.05,
+      "end_to_end_ms": 2137.08
+    },
+    {
+      "name": "blurred",
+      "fields": {
+        "merchant": null,
+        "amount": null,
+        "currency": null,
+        "reference": null,
+        "purpose": null
+      },
+      "type": "unknown",
+      "flags": [
+        "low_ocr_confidence",
+        "missing_amount_currency",
+        "missing_recipient",
+        "unclear_action",
+        "unclear_image"
+      ],
+      "expected_flags": [
+        "missing_amount_currency",
+        "missing_recipient",
+        "unclear_image"
+      ],
+      "source": "local_rapidocr",
+      "ocr_ms": 436.4,
+      "end_to_end_ms": 485.77
+    }
+  ]
+}

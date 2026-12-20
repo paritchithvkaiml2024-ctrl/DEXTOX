@@ -1,0 +1,9 @@
+Observed optional-model resolver check (resolution only; no packages changed):
+
+uv pip install --dry-run --python .audit-venv/Scripts/python.exe -r requirements-vision.txt
+
+Exit code: 1
+
+No solution found. facenet-pytorch==2.6.0 requires torch>=2.2.0,<2.3.0. The resolver found no matching CPython 3.14 wheel for torch 2.2.x; reported available wheel ABI tags were cp38, cp39, cp310, cp311 and cp312.
+
+This is an actual reproducibility blocker for the pinned native vision stack on the tested Python 3.14 runtime, not merely a claim that a package was not installed. A compatible isolated runtime and dependency set must be validated separately, followed by consented/labeled native-model acceptance data. No native recognition result is inferred from adapter tests.

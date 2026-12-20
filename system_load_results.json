@@ -1,0 +1,73 @@
+{
+  "python": "3.14.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "logical_cpus": 12,
+  "methodology": "100 authenticated GETs per concurrency; empty fictional inbox in disposable SQLite; in-process TestClient including client scheduling; excludes OCR/vision and live HTTP transport. CPU is process CPU/wall x100, not whole-machine utilization. Memory is Windows process working set, not whole-machine RAM utilization. Not total system capacity.",
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 100,
+      "mean_ms": 11.570448997663334,
+      "median_ms": 9.957099973689765,
+      "p95_ms": 22.335599991492927,
+      "p99_ms": 29.558599926531315,
+      "max_ms": 70.13200002256781,
+      "requests_per_second": 86.1577866087937,
+      "error_count": 0,
+      "process_cpu_percent": 106.3510178452297,
+      "process_working_set_bytes": 65736704
+    },
+    {
+      "concurrency": 5,
+      "requests": 100,
+      "mean_ms": 67.60538299451582,
+      "median_ms": 62.67599994316697,
+      "p95_ms": 114.1475000185892,
+      "p99_ms": 123.031499912031,
+      "max_ms": 129.86269989050925,
+      "requests_per_second": 73.06326811157646,
+      "error_count": 0,
+      "process_cpu_percent": 180.37494315045438,
+      "process_working_set_bytes": 66666496
+    },
+    {
+      "concurrency": 10,
+      "requests": 100,
+      "mean_ms": 91.2929710035678,
+      "median_ms": 92.30760001810268,
+      "p95_ms": 126.49679998867214,
+      "p99_ms": 137.5892999349162,
+      "max_ms": 139.83399991411716,
+      "requests_per_second": 104.88104863449583,
+      "error_count": 0,
+      "process_cpu_percent": 201.56826534442166,
+      "process_working_set_bytes": 67944448
+    },
+    {
+      "concurrency": 25,
+      "requests": 100,
+      "mean_ms": 265.9871009970084,
+      "median_ms": 260.72299998486415,
+      "p95_ms": 350.39799998048693,
+      "p99_ms": 363.51890000514686,
+      "max_ms": 374.06910001300275,
+      "requests_per_second": 84.78552568433315,
+      "error_count": 0,
+      "process_cpu_percent": 210.6390403720152,
+      "process_working_set_bytes": 69824512
+    },
+    {
+      "concurrency": 50,
+      "requests": 100,
+      "mean_ms": 355.1816690003034,
+      "median_ms": 346.5749499737285,
+      "p95_ms": 458.09359999839216,
+      "p99_ms": 476.83439997490495,
+      "max_ms": 487.4040000140667,
+      "requests_per_second": 108.32498057092188,
+      "error_count": 0,
+      "process_cpu_percent": 194.64644946337526,
+      "process_working_set_bytes": 71917568
+    }
+  ]
+}

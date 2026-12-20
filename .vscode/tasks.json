@@ -1,0 +1,15 @@
+﻿{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "DEXTOX: development demo (8015)",
+			"type": "process",
+			"command": "${workspaceFolder}/.venv/Scripts/python.exe",
+			"args": ["-u", "-B", "${workspaceFolder}/dev_server.py", "--port", "8015", "--ocr", "rapidocr"],
+			"isBackground": true,
+			"options": {"cwd": "${workspaceFolder}"},
+			"runOptions": {"instanceLimit": 1},
+			"problemMatcher": {"owner":"dextrox","pattern":{"regexp":"^(.*):(\\d+):\\s+(.*)$","file":1,"line":2,"message":3},"background":{"activeOnStart":true,"beginsPattern":"DEXTROX_STARTING","endsPattern":"Uvicorn running on http://127\\.0\\.0\\.1:8015"}}
+		}
+	]
+}
