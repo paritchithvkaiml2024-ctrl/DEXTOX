@@ -1,5 +1,9 @@
 # Dextox
 
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
+
 ## Phase 05 — Digital Payment Companion (development-safe)
 
 ### Scope and implementation
